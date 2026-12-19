@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أميرة عبدالعاطي الحاج | مطوّرة واجهات أمامية</title>
+<meta name="description" content="بورتفوليو أميرة عبدالعاطي الحاج · مطوّرة واجهات أمامية: React وJavaScript ومواقع عربية RTL متجاوبة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f5f1;
+    --surface:#ffffff;
+    --ink:#12161c;
+    --muted:#5d6472;
+    --line:#e5e0d8;
+    --accent:#0e6f60;
+    --accent-ink:#0a5449;
+    --accent-soft:#e9f2ef;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(18,22,28,.04), 0 12px 28px -18px rgba(18,22,28,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Tajawal","IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    position:relative;
+    overflow:hidden;
+    padding:64px 0 48px;
+    border-bottom:1px solid var(--line);
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;
+    inset-inline-start:-140px;
+    top:-160px;
+    width:420px;height:420px;
+    background:radial-gradient(circle at center, rgba(14,111,96,.16), rgba(14,111,96,0) 68%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:500;letter-spacing:.02em;
+    color:var(--accent-ink);
+    background:var(--accent-soft);
+    border:1px solid #d3e4df;
+    border-radius:999px;
+    padding:5px 14px;
+    margin:0 0 20px;
+  }
+  .eyebrow span.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+  h1.name{
+    font-size:clamp(30px,7vw,46px);
+    font-weight:800;
+    letter-spacing:-.01em;
+    margin-bottom:6px;
+  }
+  .role{
+    font-family:"Tajawal",sans-serif;
+    font-size:clamp(17px,3.4vw,21px);
+    font-weight:500;
+    color:var(--accent-ink);
+    margin:0 0 14px;
+  }
+  p.pitch{
+    max-width:56ch;
+    color:var(--muted);
+    font-weight:300;
+    font-size:16.5px;
+    margin:0 0 24px;
+  }
+  .skills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+  .skills li{
+    font-size:13.5px;
+    font-weight:500;
+    color:#26303a;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:5px 12px;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:"Tajawal",sans-serif;
+    font-size:15px;font-weight:700;
+    padding:11px 20px;
+    border-radius:10px;
+    text-decoration:none;
+    border:1px solid transparent;
+    transition:transform .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px -10px rgba(14,111,96,.9)}
+  .btn-primary:hover{background:var(--accent-ink);transform:translateY(-1px)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:#cfc7bb;transform:translateY(-1px)}
+  .btn:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* ---------- section head ---------- */
+  section.work{padding:52px 0 72px}
+  .section-head{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+  .section-head h2{font-size:clamp(22px,4.6vw,28px);font-weight:800}
+  .section-head p{margin:0;color:var(--muted);font-weight:300;font-size:15.5px}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:20px}}
+  @media (min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+  article.card{
+    display:flex;flex-direction:column;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px 20px;
+    box-shadow:var(--shadow);
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  article.card:hover{transform:translateY(-3px);border-color:#d8d1c6;box-shadow:0 2px 4px rgba(18,22,28,.05), 0 22px 40px -26px rgba(18,22,28,.45)}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .card h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .card h3 .en{
+    display:block;
+    font-family:"IBM Plex Sans Arabic",sans-serif;
+    font-size:12.5px;font-weight:400;color:#8b919c;letter-spacing:.04em;
+    direction:ltr;text-align:right;margin-top:2px;
+  }
+  .num{
+    flex:none;
+    font-family:"IBM Plex Sans Arabic",sans-serif;
+    font-size:12px;font-weight:500;color:var(--accent-ink);
+    background:var(--accent-soft);
+    border-radius:6px;padding:2px 8px;
+  }
+  .card p.desc{margin:0 0 14px;color:var(--muted);font-size:14.5px;font-weight:300;flex:1 1 auto}
+  .tech{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+  .tech li{
+    font-family:"IBM Plex Sans Arabic",sans-serif;
+    font-size:11.5px;letter-spacing:.03em;color:#3d4652;
+    background:#f4f2ee;border-radius:5px;padding:2px 7px;
+  }
+  .card-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .card-links .btn{font-size:13.5px;padding:8px 14px;border-radius:8px;flex:1 1 auto}
+  .card-links .btn svg{width:14px;height:14px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+  .foot{display:flex;flex-direction:column;gap:10px}
+  .foot strong{color:var(--ink);font-family:"Tajawal",sans-serif;font-weight:700}
+  .foot a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid #c8ddd7}
+  .foot a:hover{border-bottom-color:var(--accent)}
+  @media (min-width:640px){
+    .foot{flex-direction:row;align-items:center;justify-content:space-between}
+    header.hero{padding:84px 0 64px}
+    section.work{padding:64px 0 88px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+    article.card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span>متاحة للعمل الحر ومشاريع الفرونت إند</p>
+    <h1 class="name">أميرة عبدالعاطي الحاج</h1>
+    <p class="role">مطوّرة واجهات أمامية · Front-End Developer</p>
+    <p class="pitch">بابني مواقع عربية سريعة ومرتّبة بـ React وJavaScript: من الفكرة والتصميم لحد موقع شغال على لينك، متجاوب مع الموبايل وبيشتغل من اليمين للشمال.</p>
+    <ul class="skills">
+      <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Responsive Design</li><li>Git</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#work">شوف المشاريع</a>
+      <a class="btn btn-ghost" href="https://github.com/amiraabdelatty46-ops" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        حساب GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>المشاريع</h2>
+      <p>تسع مشاريع شغالة على لينك. دوس على أي واحد وشوفه بنفسك.</p>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-top">
+          <h3>دِيار<span class="en">Diar · Real Estate</span></h3>
+          <span class="num">01</span>
+        </div>
+        <p class="desc">موقع عقارات عربي كامل: تصفّح العقارات وبحث وتصفية، صفحة تفاصيل لكل عقار، وحاسبة تمويل. البيانات تجريبية للعرض.</p>
+        <ul class="tech"><li>React</li><li>React Router</li><li>Vite</li><li>CSS</li></ul>
+        <div class="card-links">
+          <a class="btn btn-primary" href="https://amiraabdelatty46-ops.github.io/diar/" target="_blank" rel="noopener">زيارة الموقع</a>
+          <a class="btn btn-ghost" href="https://github.com/amiraabdelatty46-ops/diar" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>متجري<span class="en">Arabic E-Commerce</span></h3>
+          <span class="num">02</span>
+        </div>
+        <p class="desc">متجر إلكتروني عربي بـ React: منتجات من API، بحث وتصنيفات وترتيب، سلة محفوظة، تسجيل دخول، وإتمام طلب تجريبي بدون دفع حقيقي.</p>
+        <ul class="tech"><li>React</li><li>Context API</li><li>REST API</li><li>Vite</li></ul>
+        <div class="card-links">
+          <a class="btn btn-primary" href="https://amiraabdelatty46-ops.github.io/E-commerce/" target="_blank" rel="noopener">زيارة الموقع</a>
+          <a class="btn btn-ghost" href="https://github.com/amiraabdelatty46-ops/E-commerce" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>نُور<span class="en">Noor Eyewear</span></h3>
+          <span class="num">03</span>
+        </div>
+        <p class="desc">متجر نضارات عربي بتصميم هادي: ١٩ موديل مقسّمين أقسام، اختيار المقاس واللون، وواجهة موبايل أولًا مع أنيميشن في أول الصفحة.</p>
+        <ul class="tech"><li>React</li><li>CSS</li><li>RTL</li></ul>
+        <div class="card-links">
+          <a class="btn btn-primary" href="https://amiraabdelatty46-ops.github.io/noor-eyewear/" target="_blank" rel="noopener">زيارة الموقع</a>
+          <a class="btn btn-ghost" href="https://github.com/amiraabdelatty46-ops/noor-eyewear" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Mr. Pizza<span class="en">Restaurant Website</span></h3>
+          <span class="num">04</span>
+        </div>
+        <p class="desc">موقع مطعم بيتزا بالعروض والمنيو وطلب التوصيل، بواجهة عربية وصور أطباق وأقسام واضحة للعميل.</p>
+        <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="card-links">
+          <a class="btn btn-primary" href="https://amiraabdelatty46-ops.github.io/pizza-restaurant-website/" target="_blank" rel="noopener">زيارة الموقع</a>
+          <a class="btn btn-ghost" href="https://github.com/amiraabdelatty46-ops/pizza-restaurant-website" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>دفتري<span class="en">Finance Dashboard</span></h3>
+          <span class="num">05</span>
+        </div>
+        <p class="desc">لوحة مصروفات شخصية: تسجيل الدخل والمصروف، تصنيفات، رصيد وإحصائيات بتتحدّث لحظيًا، وسجل معاملات كامل.</p>
+        <ul class="tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>RTL</li></ul>
+        <div class="card-links">
+          <a class="btn btn-primary" href="https://amiraabdelatty46-ops.github.io/persona-finance-dashboard/" target="_blank" rel="noopener">زيارة الموقع</a>
+          <a class="btn btn-ghost" href="https://github.com/amiraabdelatty46-ops/persona-finance-dashboard" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Al-Amira Stable<span class="en">Horse Stable · NTI</span></h3>
+          <span class="num">06</span>
+        </div>
+        <p class="desc">موقع إسطبل خيول عربية، مشروع تخرج تدريب NTI: صفحات الخيول وتفاصيل كل حصان والخدمات المتاحة للإسطبل.</p>
+        <ul class="tech"><li>HTML</li><li>CSS</li><li>Responsive</li></ul>
+        <div class="card-links">
+          <a class="btn btn-primary" href="https://amiraabdelatty46-ops.github.io/Horse-Stable/" target="_blank" rel="noopener">زيارة الموقع</a>
+          <a class="btn btn-ghost" href="https://github.com/amiraabdelatty46-ops/Horse-Stable" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Bean &amp; Co<span class="en">Coffee Shop</span></h3>
+          <span class="num">07</span>
+        </div>
+        <p class="desc">واجهة موقع كافيه: منيو المشروبات، العروض، وآراء الزوار، بتصميم دافي وصور تفتح النفس.</p>
+        <ul class="tech"><li>HTML</li><li>CSS</li><li>Responsive</li></ul>
+        <div class="card-links">
+          <a class="btn btn-primary" href="https://amiraabdelatty46-ops.github.io/Bean-Co/" target="_blank" rel="noopener">زيارة الموقع</a>
+          <a class="btn btn-ghost" href="https://github.com/amiraabdelatty46-ops/Bean-Co" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>نظام إدارة المنتجات<span class="en">CRUD Product System</span></h3>
+          <span class="num">08</span>
+        </div>
+        <p class="desc">تطبيق إدارة منتجات بجافاسكريبت: إضافة وتعديل وحذف منتج، وحساب الضريبة والإعلانات والخصم والإجمالي تلقائيًا.</p>
+        <ul class="tech"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+        <div class="card-links">
+          <a class="btn btn-primary" href="https://amiraabdelatty46-ops.github.io/Crud-product-system/" target="_blank" rel="noopener">زيارة الموقع</a>
+          <a class="btn btn-ghost" href="https://github.com/amiraabdelatty46-ops/Crud-product-system" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>محوّل درجات الحرارة<span class="en">Temperature Converter</span></h3>
+          <span class="num">09</span>
+        </div>
+        <p class="desc">أداة بتحوّل بين المئوي والفهرنهايت والكلفن في لحظة، بواجهة بسيطة وسهلة على الموبايل.</p>
+        <ul class="tech"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+        <div class="card-links">
+          <a class="btn btn-primary" href="https://amiraabdelatty46-ops.github.io/temperture-converter/" target="_blank" rel="noopener">زيارة الموقع</a>
+          <a class="btn btn-ghost" href="https://github.com/amiraabdelatty46-ops/temperture-converter" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>أميرة عبدالعاطي الحاج</strong> · مطوّرة واجهات أمامية</div>
+    <div><a href="https://github.com/amiraabdelatty46-ops" target="_blank" rel="noopener">github.com/amiraabdelatty46-ops</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
